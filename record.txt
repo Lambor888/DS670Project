@@ -1,0 +1,290 @@
+C_values = [0.01, 0.1, 1, 10, 100]
+N_splits = 5
+kf = KFold(n_splits=N_splits, shuffle=True, random_state=42)
+scores = cross_val_score(svc, X_train, Y_train, cv=kf, scoring='accuracy', n_jobs=-1)
+Performing 5 cross-validation for different C values...
+Cross-validation complete.
+C=0.01: Mean CV Score = 0.9120, Std Dev = 0.0017
+C=0.1: Mean CV Score = 0.9126, Std Dev = 0.0018
+C=1: Mean CV Score = 0.9119, Std Dev = 0.0021
+C=10: Mean CV Score = 0.9100, Std Dev = 0.0020
+C=100: Mean CV Score = 0.9097, Std Dev = 0.0021
+
+second run
+C=0.01: Mean CV Score = 0.9120, Std Dev = 0.0017
+C=0.1: Mean CV Score = 0.9126, Std Dev = 0.0018
+C=1: Mean CV Score = 0.9119, Std Dev = 0.0021
+C=10: Mean CV Score = 0.9100, Std Dev = 0.0020
+C=100: Mean CV Score = 0.9097, Std Dev = 0.0021
+
+LEARNING_RATE = 0.001
+BATCH_SIZE = 64
+EPOCHS = 20
+Total training time: 1770.25 seconds
+Test Loss: 0.0226, Test Accuracy: 0.9933
+
+
+
+Learning Rate: 0.1,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 1896.16 seconds,
+Test Loss: 0.0437,
+Test Accuracy: 0.9889
+
+Learning Rate: 0.01,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 1735.47 seconds,
+Test Loss: 0.0318,
+Test Accuracy: 0.9951
+
+Learning Rate: 0.001,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 1824.82 seconds,
+Test Loss: 0.0315,
+Test Accuracy: 0.9952
+
+
+Second run,
+Learning Rate: 0.1,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 1744.31 seconds,
+Test Loss: 0.0669,
+Test Accuracy: 0.9842
+
+Second run,
+Learning Rate: 0.01,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 1725.37 seconds,
+Test Loss: 0.0956,
+Test Accuracy: 0.9781
+
+Second run,
+Learning Rate: 0.001,
+Batch Size: 64,
+Epochs: 20,
+Training Time: 2135.57 seconds,
+Test Loss: 0.0229,
+Test Accuracy: 0.9929
+
+
+MODEL ACCURACY SUMMARY:
+======================================
+| SVM_C_0.1  | Accuracy: 3.33% | Errors: 29/30
+| SVM_C_0.01 | Accuracy: 6.67% | Errors: 28/30
+| SVM_C_1    | Accuracy: 10.00% | Errors: 27/30
+| CNN_LR_0.1 | Accuracy: 13.33% | Errors: 26/30
+| CNN_LR_0.01 | Accuracy: 10.00% | Errors: 27/30
+| CNN_LR_0.001 | Accuracy: 13.33% | Errors: 26/30
+
+======================================
+MODEL ACCURACY SUMMARY:
+======================================
+| SVM_C_0.1  | Accuracy: 20.00% | Errors: 24/30
+| SVM_C_0.01 | Accuracy: 23.33% | Errors: 23/30
+| SVM_C_1    | Accuracy: 16.67% | Errors: 25/30
+| CNN_LR_0.1 | Accuracy: 73.33% | Errors: 8/30
+| CNN_LR_0.01 | Accuracy: 60.00% | Errors: 12/30
+| CNN_LR_0.001 | Accuracy: 70.00% | Errors: 9/30
+
+
+
+
+
+
+==========================================================================================================
+CUSTOM TEST RESULTS SUMMARY (6 Models Comparison):
+==========================================================================================================
+
+✨ ** SET 1 **
+-------------------------------------------------------
+File Name       | True Label | SVM_C_0.1       | SVM_C_0.01      | SVM_C_1         | CNN_LR_0.1      | CNN_LR_0.01     | CNN_LR_0.001   
+----------------------------------------------------------------------------------------------------------------------------------------
+0_1.png         | 0          | 0               | 7               | 0               | 0               | 0               | 0              
+1_1.png         | 1          | 5               | 5               | 5               | 1               | 1               | 1              
+2_1.png         | 2          | 7               | 2               | 1               | 2               | 2               | 2              
+3_1.png         | 3          | 4               | 5               | 4               | 3               | 3               | 3              
+4_1.png         | 4          | 4               | 5               | 4               | 4               | 4               | 4              
+5_1.png         | 5          | 5               | 5               | 5               | 3               | 5               | 5              
+6_1.png         | 6          | 4               | 4               | 4               | 6               | 6               | 6              
+7_1.png         | 7          | 5               | 5               | 5               | 7               | 7               | 7              
+8_1.png         | 8          | 5               | 5               | 5               | 8               | 8               | 8              
+9_1.png         | 9          | 1               | 1               | 1               | 9               | 4               | 9              
+
+✨ ** SET 2 **
+-------------------------------------------------------
+File Name       | True Label | SVM_C_0.1       | SVM_C_0.01      | SVM_C_1         | CNN_LR_0.1      | CNN_LR_0.01     | CNN_LR_0.001   
+----------------------------------------------------------------------------------------------------------------------------------------
+0_2.png         | 0          | 5               | 0               | 5               | 0               | 0               | 0              
+1_2.png         | 1          | 1               | 1               | 1               | 1               | 1               | 1              
+2_2.png         | 2          | 2               | 2               | 2               | 2               | 2               | 2              
+3_2.png         | 3          | 3               | 3               | 3               | 3               | 7               | 3              
+4_2.png         | 4          | 2               | 8               | 2               | 4               | 4               | 4              
+5_2.png         | 5          | 6               | 3               | 6               | 5               | 5               | 5              
+6_2.png         | 6          | 3               | 3               | 3               | 4               | 6               | 6              
+7_2.png         | 7          | 3               | 3               | 3               | 7               | 7               | 1              
+8_2.png         | 8          | 3               | 3               | 3               | 8               | 8               | 8              
+9_2.png         | 9          | 3               | 3               | 6               | 9               | 4               | 9              
+
+✨ ** SET 3 **
+-------------------------------------------------------
+File Name       | True Label | SVM_C_0.1       | SVM_C_0.01      | SVM_C_1         | CNN_LR_0.1      | CNN_LR_0.01     | CNN_LR_0.001   
+----------------------------------------------------------------------------------------------------------------------------------------
+0_3.png         | 0          | 5               | 5               | 5               | 0               | 1               | 1              
+1_3.png         | 1          | 5               | 5               | 5               | 1               | 1               | 1              
+2_3.png         | 2          | 5               | 5               | 5               | 7               | 1               | 1              
+3_3.png         | 3          | 5               | 5               | 5               | 3               | 1               | 5              
+4_3.png         | 4          | 5               | 5               | 5               | 1               | 1               | 1              
+5_3.png         | 5          | 5               | 5               | 5               | 5               | 1               | 5              
+6_3.png         | 6          | 1               | 1               | 1               | 1               | 1               | 1              
+7_3.png         | 7          | 5               | 5               | 5               | 1               | 1               | 1              
+8_3.png         | 8          | 5               | 5               | 5               | 5               | 1               | 1              
+9_3.png         | 9          | 7               | 7               | 4               | 7               | 1               | 1              
+
+✨ ** SET 4 **
+-------------------------------------------------------
+File Name       | True Label | SVM_C_0.1       | SVM_C_0.01      | SVM_C_1         | CNN_LR_0.1      | CNN_LR_0.01     | CNN_LR_0.001   
+----------------------------------------------------------------------------------------------------------------------------------------
+0_4.png         | 0          | 0               | 0               | 0               | 0               | 0               | 0              
+1_4.png         | 1          | 1               | 1               | 1               | 1               | 1               | 1              
+2_4.png         | 2          | 2               | 2               | 2               | 2               | 2               | 2              
+3_4.png         | 3          | 3               | 3               | 3               | 3               | 3               | 3              
+4_4.png         | 4          | 9               | 4               | 9               | 4               | 4               | 4              
+5_4.png         | 5          | 5               | 5               | 5               | 5               | 5               | 5              
+6_4.png         | 6          | 6               | 6               | 6               | 6               | 6               | 6              
+7_4.png         | 7          | 2               | 2               | 2               | 7               | 7               | 7              
+8_4.png         | 8          | 8               | 8               | 8               | 8               | 8               | 8              
+9_4.png         | 9          | 9               | 9               | 9               | 9               | 9               | 9              
+
+======================================
+MODEL ACCURACY SUMMARY:
+======================================
+| SVM_C_0.1  | Accuracy: 37.50% | Errors: 25/40
+| SVM_C_0.01 | Accuracy: 40.00% | Errors: 24/40
+| SVM_C_1    | Accuracy: 37.50% | Errors: 25/40
+| CNN_LR_0.1 | Accuracy: 80.00% | Errors: 8/40
+| CNN_LR_0.01 | Accuracy: 70.00% | Errors: 12/40
+| CNN_LR_0.001 | Accuracy: 77.50% | Errors: 9/40
+
+======================================
+ERROR CLASSIFICATION ANALYSIS:
+======================================
+
+--- Errors for SVM_C_0.1 (25 count) ---
+File: 0_2.png -> True: 0, Predicted: 5
+File: 0_3.png -> True: 0, Predicted: 5
+File: 1_1.png -> True: 1, Predicted: 5
+File: 1_3.png -> True: 1, Predicted: 5
+File: 2_1.png -> True: 2, Predicted: 7
+File: 2_3.png -> True: 2, Predicted: 5
+File: 3_1.png -> True: 3, Predicted: 4
+File: 3_3.png -> True: 3, Predicted: 5
+File: 4_2.png -> True: 4, Predicted: 2
+File: 4_3.png -> True: 4, Predicted: 5
+File: 4_4.png -> True: 4, Predicted: 9
+File: 5_2.png -> True: 5, Predicted: 6
+File: 6_1.png -> True: 6, Predicted: 4
+File: 6_2.png -> True: 6, Predicted: 3
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_1.png -> True: 7, Predicted: 5
+File: 7_2.png -> True: 7, Predicted: 3
+File: 7_3.png -> True: 7, Predicted: 5
+File: 7_4.png -> True: 7, Predicted: 2
+File: 8_1.png -> True: 8, Predicted: 5
+File: 8_2.png -> True: 8, Predicted: 3
+File: 8_3.png -> True: 8, Predicted: 5
+File: 9_1.png -> True: 9, Predicted: 1
+File: 9_2.png -> True: 9, Predicted: 3
+File: 9_3.png -> True: 9, Predicted: 7
+
+--- Errors for SVM_C_0.01 (24 count) ---
+File: 0_1.png -> True: 0, Predicted: 7
+File: 0_3.png -> True: 0, Predicted: 5
+File: 1_1.png -> True: 1, Predicted: 5
+File: 1_3.png -> True: 1, Predicted: 5
+File: 2_3.png -> True: 2, Predicted: 5
+File: 3_1.png -> True: 3, Predicted: 5
+File: 3_3.png -> True: 3, Predicted: 5
+File: 4_1.png -> True: 4, Predicted: 5
+File: 4_2.png -> True: 4, Predicted: 8
+File: 4_3.png -> True: 4, Predicted: 5
+File: 5_2.png -> True: 5, Predicted: 3
+File: 6_1.png -> True: 6, Predicted: 4
+File: 6_2.png -> True: 6, Predicted: 3
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_1.png -> True: 7, Predicted: 5
+File: 7_2.png -> True: 7, Predicted: 3
+File: 7_3.png -> True: 7, Predicted: 5
+File: 7_4.png -> True: 7, Predicted: 2
+File: 8_1.png -> True: 8, Predicted: 5
+File: 8_2.png -> True: 8, Predicted: 3
+File: 8_3.png -> True: 8, Predicted: 5
+File: 9_1.png -> True: 9, Predicted: 1
+File: 9_2.png -> True: 9, Predicted: 3
+File: 9_3.png -> True: 9, Predicted: 7
+
+--- Errors for SVM_C_1 (25 count) ---
+File: 0_2.png -> True: 0, Predicted: 5
+File: 0_3.png -> True: 0, Predicted: 5
+File: 1_1.png -> True: 1, Predicted: 5
+File: 1_3.png -> True: 1, Predicted: 5
+File: 2_1.png -> True: 2, Predicted: 1
+File: 2_3.png -> True: 2, Predicted: 5
+File: 3_1.png -> True: 3, Predicted: 4
+File: 3_3.png -> True: 3, Predicted: 5
+File: 4_2.png -> True: 4, Predicted: 2
+File: 4_3.png -> True: 4, Predicted: 5
+File: 4_4.png -> True: 4, Predicted: 9
+File: 5_2.png -> True: 5, Predicted: 6
+File: 6_1.png -> True: 6, Predicted: 4
+File: 6_2.png -> True: 6, Predicted: 3
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_1.png -> True: 7, Predicted: 5
+File: 7_2.png -> True: 7, Predicted: 3
+File: 7_3.png -> True: 7, Predicted: 5
+File: 7_4.png -> True: 7, Predicted: 2
+File: 8_1.png -> True: 8, Predicted: 5
+File: 8_2.png -> True: 8, Predicted: 3
+File: 8_3.png -> True: 8, Predicted: 5
+File: 9_1.png -> True: 9, Predicted: 1
+File: 9_2.png -> True: 9, Predicted: 6
+File: 9_3.png -> True: 9, Predicted: 4
+
+--- Errors for CNN_LR_0.1 (8 count) ---
+File: 2_3.png -> True: 2, Predicted: 7
+File: 4_3.png -> True: 4, Predicted: 1
+File: 5_1.png -> True: 5, Predicted: 3
+File: 6_2.png -> True: 6, Predicted: 4
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_3.png -> True: 7, Predicted: 1
+File: 8_3.png -> True: 8, Predicted: 5
+File: 9_3.png -> True: 9, Predicted: 7
+
+--- Errors for CNN_LR_0.01 (12 count) ---
+File: 0_3.png -> True: 0, Predicted: 1
+File: 2_3.png -> True: 2, Predicted: 1
+File: 3_2.png -> True: 3, Predicted: 7
+File: 3_3.png -> True: 3, Predicted: 1
+File: 4_3.png -> True: 4, Predicted: 1
+File: 5_3.png -> True: 5, Predicted: 1
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_3.png -> True: 7, Predicted: 1
+File: 8_3.png -> True: 8, Predicted: 1
+File: 9_1.png -> True: 9, Predicted: 4
+File: 9_2.png -> True: 9, Predicted: 4
+File: 9_3.png -> True: 9, Predicted: 1
+
+--- Errors for CNN_LR_0.001 (9 count) ---
+File: 0_3.png -> True: 0, Predicted: 1
+File: 2_3.png -> True: 2, Predicted: 1
+File: 3_3.png -> True: 3, Predicted: 5
+File: 4_3.png -> True: 4, Predicted: 1
+File: 6_3.png -> True: 6, Predicted: 1
+File: 7_2.png -> True: 7, Predicted: 1
+File: 7_3.png -> True: 7, Predicted: 1
+File: 8_3.png -> True: 8, Predicted: 1
+File: 9_3.png -> True: 9, Predicted: 1
